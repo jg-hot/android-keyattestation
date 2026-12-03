@@ -130,15 +130,12 @@ publishing {
   }
   repositories {
     maven {
-      name = "localDir"
-      val repoDir =
-        findProperty("KeyAttestationMavenRepo") as? String
-          ?: rootProject.layout.buildDirectory
-            .dir("keyattestation_m2repo")
-            .get()
-            .asFile
-            .absolutePath
-      url = uri(repoDir)
+      name = "GitHubPackages"
+      url = uri("https://maven.pkg.github.com/jg-hot/android-keyattestation")
+      credentials {
+        username = properties["gpr.user"]?.toString()
+        password = properties["gpr.key"]?.toString()
+      }
     }
   }
 }

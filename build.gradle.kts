@@ -61,7 +61,7 @@ tasks {
   compileTestKotlin { compilerOptions { javaParameters = true } }
 }
 
-val generatedSourcesDir = layout.buildDirectory.dir("generated")
+val generatedSourcesDir = layout.buildDirectory.dir("generated/trustAnchors")
 
 val googleTrustAnchors by tasks.registering {
   val jsonFile = file("roots.json")
